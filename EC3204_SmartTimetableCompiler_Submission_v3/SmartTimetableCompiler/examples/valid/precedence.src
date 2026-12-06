@@ -1,0 +1,4 @@
+LET a = 1 + 2 * 3;
+LET b = (1 + 2) * 3;
+CONSTRAINTS { REQUIRE a == 7 AND b == 9; }
+CHECK;

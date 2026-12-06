@@ -1,0 +1,1 @@
+LET x = total_credits(); CHECK;

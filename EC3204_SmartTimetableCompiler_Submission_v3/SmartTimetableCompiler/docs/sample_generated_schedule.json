@@ -1,0 +1,113 @@
+{
+  "result": "ACCEPT",
+  "evaluated": 2,
+  "pruned": 0,
+  "feasible": 1,
+  "evaluation_errors": 0,
+  "search_stop": "exhausted",
+  "semester": [
+    2026,
+    "FALL"
+  ],
+  "total_credits": 6,
+  "selected_sections": [
+    {
+      "course": "Compiler",
+      "section": "A02",
+      "course_metadata": {
+        "code": "EC3204",
+        "name": "프로그래밍 언어 및 컴파일러",
+        "category": "MAJOR_ELECTIVE",
+        "department": "EECS"
+      },
+      "section_metadata": {
+        "professor": "Professor A",
+        "capacity": 40,
+        "enrolled": 25,
+        "language": "EN"
+      }
+    },
+    {
+      "course": "Networks",
+      "section": "A01",
+      "course_metadata": {
+        "code": "EC4206",
+        "name": "Computer Networking",
+        "category": "MAJOR_ELECTIVE",
+        "department": "EECS"
+      },
+      "section_metadata": {
+        "professor": "Professor B",
+        "capacity": 50,
+        "enrolled": 35,
+        "language": "EN"
+      }
+    }
+  ],
+  "meetings": [
+    {
+      "course": "Networks",
+      "section": "A01",
+      "day": "MON",
+      "start": "10:35",
+      "end": "12:05",
+      "building": "C3",
+      "room": "201",
+      "type": "LECTURE"
+    },
+    {
+      "course": "Compiler",
+      "section": "A02",
+      "day": "MON",
+      "start": "13:00",
+      "end": "14:30",
+      "building": "C2",
+      "room": "102",
+      "type": "LECTURE"
+    },
+    {
+      "course": "Networks",
+      "section": "A01",
+      "day": "WED",
+      "start": "10:35",
+      "end": "12:05",
+      "building": "C3",
+      "room": "201",
+      "type": "LECTURE"
+    },
+    {
+      "course": "Compiler",
+      "section": "A02",
+      "day": "WED",
+      "start": "13:00",
+      "end": "14:30",
+      "building": "C2",
+      "room": "102",
+      "type": "LECTURE"
+    }
+  ],
+  "assertions": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "violations": [],
+  "objective": {
+    "mode": "MINIMIZE",
+    "type": "Duration",
+    "value": 110
+  }
+}

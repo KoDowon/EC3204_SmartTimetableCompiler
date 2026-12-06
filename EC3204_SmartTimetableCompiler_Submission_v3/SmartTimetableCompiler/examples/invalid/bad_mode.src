@@ -1,0 +1,16 @@
+COURSE Compiler {
+    CREDIT = (3, 0, 3);
+    SECTION A01 {
+        MEETING {
+            DAY = MON;
+            TIME = 09:00 - 10:30;
+            BUILDING = "C2";
+        }
+    }
+}
+LET limit = 1 + 2 * 3;
+CHOOSE Compiler;
+CONSTRAINTS {
+    REQUIRE total_credits() <= limit AND free_day(FRI);
+}
+CHECK;

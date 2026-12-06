@@ -1,0 +1,57 @@
+// Illustrative course data, not an official GIST registration record.
+SEMESTER 2026 FALL;
+COURSE Compiler {
+    CODE = "EC3204";
+    NAME = "프로그래밍 언어 및 컴파일러";
+    CATEGORY = MAJOR_ELECTIVE;
+    DEPARTMENT = "EECS";
+    CREDIT = (3, 0, 3);
+    SECTION A01 {
+        PROFESSOR = "Professor A";
+        CAPACITY = 40; ENROLLED = 32; LANGUAGE = "EN";
+        MEETING { DAY = MON; TIME = 09:00 - 10:30; BUILDING = "C2"; ROOM = "101"; TYPE = LECTURE; }
+        MEETING { DAY = WED; TIME = 09:00 - 10:30; BUILDING = "C2"; ROOM = "101"; TYPE = LECTURE; }
+    }
+    SECTION A02 {
+        PROFESSOR = "Professor A";
+        CAPACITY = 40; ENROLLED = 25; LANGUAGE = "EN";
+        MEETING { DAY = MON; TIME = 13:00 - 14:30; BUILDING = "C2"; ROOM = "102"; TYPE = LECTURE; }
+        MEETING { DAY = WED; TIME = 13:00 - 14:30; BUILDING = "C2"; ROOM = "102"; TYPE = LECTURE; }
+    }
+}
+COURSE Networks {
+    CODE = "EC4206"; NAME = "Computer Networking";
+    CATEGORY = MAJOR_ELECTIVE; DEPARTMENT = "EECS"; CREDIT = (3, 0, 3);
+    SECTION A01 {
+        PROFESSOR = "Professor B"; CAPACITY = 50; ENROLLED = 35; LANGUAGE = "EN";
+        MEETING { DAY = MON; TIME = 10:35 - 12:05; BUILDING = "C3"; ROOM = "201"; TYPE = LECTURE; }
+        MEETING { DAY = WED; TIME = 10:35 - 12:05; BUILDING = "C3"; ROOM = "201"; TYPE = LECTURE; }
+    }
+}
+TRAVEL ("C2", "C3") = 15min;
+LET min_credits = 6;
+LET max_credits = 18;
+LET min_break = 10min;
+LET earliest = 09:00;
+CHOOSE Compiler;
+OPTIONAL Networks;
+CONSTRAINTS {
+    REQUIRE no_overlap();
+    REQUIRE no_room_conflict();
+    REQUIRE catalog_rooms_ok();
+    REQUIRE travel_ok();
+    REQUIRE seats_available();
+    REQUIRE total_credits() >= min_credits;
+    REQUIRE total_credits() <= max_credits;
+    REQUIRE free_day(FRI);
+    REQUIRE free(MON, 12:05, 13:00);
+    REQUIRE first_class(MON) >= earliest;
+    REQUIRE min_gap() >= min_break;
+    REQUIRE selected(Compiler) AND selected(Networks);
+    REQUIRE free_day(TUE) OR (free_day(THU) AND total_credits() >= 6);
+    REQUIRE total_credits() <= min_credits + 12;
+    REQUIRE credits(Compiler) + credits(Networks) == 6;
+    REQUIRE class_count(MON) == 2 AND last_class(WED) <= 15:00;
+    MAXIMIZE total_credits();
+}
+GENERATE;

@@ -1,0 +1,6 @@
+// No classes on Monday. Score only candidates that satisfy the requirement.
+CONSTRAINTS {
+    MINIMIZE 1 / class_count(MON);
+    REQUIRE class_count(MON) > 0;
+}
+GENERATE;
